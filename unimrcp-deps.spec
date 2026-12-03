@@ -14,7 +14,7 @@ Release:	4
 Summary:	Media Resource Control Protocol Stack
 License:	Apache
 Group:		System/Libraries
-Url:		https://unimrcp.org
+Url:		https://unimrcp.org/
 
 Source:		http://unimrcp.googlecode.com/files/%{name}-%{version}.tar.gz
 
