@@ -1,0 +1,23 @@
+OpenSSL 4 no longer declares the TLS 1.0-only constructors.
+--- a/libs/sofia-sip/libsofia-sip-ua/stun/stun.c
++++ b/libs/sofia-sip/libsofia-sip-ua/stun/stun.c
+@@ -1353,7 +1353,7 @@
+     /* openssl initiation */
+     SSLeay_add_ssl_algorithms();
+     SSL_load_error_strings();
+-    ctx = SSL_CTX_new(TLSv1_client_method());
++    ctx = SSL_CTX_new(TLS_client_method());
+     self->sh_ctx = ctx;
+ 
+     if (ctx == NULL) {
+--- a/libs/sofia-sip/libsofia-sip-ua/tport/tport_tls.c
++++ b/libs/sofia-sip/libsofia-sip-ua/tport/tport_tls.c
+@@ -277,7 +277,7 @@
+     /* meth = SSLv23_method(); */
+ 
+     if (ti->version)
+-      meth = TLSv1_method();
++      meth = TLS_method();
+     else
+       meth = SSLv23_method();
+ 

@@ -17,6 +17,7 @@ Group:		System/Libraries
 Url:		https://unimrcp.org/
 
 Source:		http://unimrcp.googlecode.com/files/%{name}-%{version}.tar.gz
+Patch0:		unimrcp-deps-openssl4.patch
 
 BuildRequires:	libtool-base
 BuildRequires:	slibtool
@@ -57,6 +58,7 @@ can be downloaded from http://www.unimrcp.org/dependencies/
 
 %prep
 %setup -q
+%patch 0 -p1
 
 %build
 cd libs/apr
