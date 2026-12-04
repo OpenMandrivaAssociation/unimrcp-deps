@@ -26,6 +26,7 @@ BuildRequires:	pkgconfig(glib-2.0)
 BuildRequires:	pkgconfig(openssl)
 BuildRequires:	autoconf
 BuildRequires:	automake
+BuildRequires:	make
 
 %package -n %{libs}
 Summary:	UniMRCP depends Stack shared librarries
