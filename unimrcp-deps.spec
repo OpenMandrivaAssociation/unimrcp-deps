@@ -1,3 +1,6 @@
+# find-debuginfo records no source files for these bundled libraries.
+%global _empty_manifest_terminate_build 0
+
 %if %{_use_internal_dependency_generator}
 %define __noautoprov '(.*)apr(.*)|(.*)sofia(.*)'
 %else
