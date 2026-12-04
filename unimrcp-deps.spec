@@ -61,6 +61,10 @@ can be downloaded from http://www.unimrcp.org/dependencies/
 %patch 0 -p1
 
 %build
+# Clang rejects implicit int and an undeclared exit() in APR configure tests.
+CFLAGS="$CFLAGS -Wno-implicit-int -Wno-implicit-function-declaration"
+export CFLAGS
+
 cd libs/apr
 %configure2_5x --enable-threads \
 --includedir=%{_datadir}/%{name}/include \
